@@ -1,0 +1,33 @@
+.profile-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: left;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+  color: #333;
+}
+
+.profile-container h2 {
+  color: #1e1e2f;
+  margin-bottom: 20px;
+}
+
+.profile-card h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  color: #444;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+.profile-details p {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}

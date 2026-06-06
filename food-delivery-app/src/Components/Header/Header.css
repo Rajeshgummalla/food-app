@@ -1,0 +1,28 @@
+/* Add to your CSS file */
+.navbar-brand {
+  flex-shrink: 0;
+}
+
+.search-form {
+  min-width: 200px;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    padding: 1rem 0;
+  }
+  
+  .navbar-nav .nav-link {
+    padding: 0.5rem 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-nav {
+    align-items: center;
+  }
+}
+
+.brand-text {
+  white-space: nowrap;
+}
