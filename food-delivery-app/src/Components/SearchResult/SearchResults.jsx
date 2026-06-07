@@ -1,19 +1,38 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import RestaurantSearchCard from "../RestaurantSearchCard/RestaurantSearchCard";
-import restaurantData from "../RestaurantData/RestaurantData";
 
 function SearchResults({ onAddToCart }) {
   const location = useLocation();
   const searchTerm = new URLSearchParams(location.search).get("q")?.toLowerCase() || "";
   const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const filtered = restaurantData.filter(item =>
-      item.name.toLowerCase().includes(searchTerm)
-    );
-    setResults(filtered);
+    const fetchAndFilter = async () => {
+      try {
+        const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+        const res = await fetch(`${API_URL}/food`);
+        if (!res.ok) throw new Error("Failed to fetch food items");
+        const data = await res.json();
+        
+        const filtered = data.filter(item =>
+          item.name.toLowerCase().includes(searchTerm)
+        );
+        setResults(filtered);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchAndFilter();
   }, [searchTerm]);
+
+  if (loading) {
+    return <div className="container mt-5 text-center">Loading search results...</div>;
+  }
 
   return (
     <div className="container mt-5">

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import AddressManager from './AddressManager';
 import './Profile.css';
+import api from '../../api'; // Assuming you have an api.js for handling API calls
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -21,7 +22,7 @@ const Profile = () => {
       const token = sessionStorage.getItem('token');
       if (!token) return navigate('/login');
 
-      const res = await fetch('http://localhost:5000/api/user/profile', {
+      const res = await api.apiRequest('/user/profile', {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       
@@ -33,7 +34,7 @@ const Profile = () => {
       
       const data = await res.json();
       setUser(data.user);
-      setAddresses(data.addresses);
+      setAddresses(data.user.addresses || []);
       setName(data.user.name || '');
       setEmail(data.user.email || '');
     } catch (err) {
@@ -45,8 +46,8 @@ const Profile = () => {
     e.preventDefault();
     try {
       const token = sessionStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/user/profile', {
-        method: 'POST',
+      const res = await api.apiRequest('/user/profile', {
+        method: 'PUT',
         headers: { 
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
@@ -72,7 +73,7 @@ const Profile = () => {
   const handleUpgradeRole = async (newRole) => {
     try {
       const token = sessionStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/user/role', {
+      const res = await api.apiRequest('/user/role', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

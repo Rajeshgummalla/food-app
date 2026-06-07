@@ -114,7 +114,7 @@ function CheckOut() {
 
   const handlePlaceOrder = (e) => {
     e.preventDefault();
-    if (!formRef.current.checkValidity()) {
+    if (!formRef.current.reportValidity()) {
       formRef.current.classList.add("was-validated");
       return;
     }
@@ -526,7 +526,7 @@ function CheckOut() {
                 </div>
                 <div className="co-input-group">
                   <label htmlFor="phone">Phone *</label>
-                  <input id="phone" type="tel" placeholder="9876543210" value={form.phone} onChange={handleChange} pattern="[0-9]{10}" required />
+                  <input id="phone" type="tel" placeholder="9876543210" value={form.phone} onChange={handleChange} pattern="[0-9]{10,15}" required />
                 </div>
               </div>
 

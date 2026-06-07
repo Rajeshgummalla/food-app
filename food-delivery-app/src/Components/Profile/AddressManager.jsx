@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import api from '../../api'; // Assuming you have an api.js for handling API calls
 
 const AddressManager = ({ addresses, onAddressAdded }) => {
   const [showForm, setShowForm] = useState(false);
@@ -12,7 +13,7 @@ const AddressManager = ({ addresses, onAddressAdded }) => {
     e.preventDefault();
     try {
       const token = sessionStorage.getItem('token');
-      const res = await fetch('http://localhost:5000/api/user/address', {
+      const res = await api.apiRequest('/user/address', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -40,7 +41,7 @@ const AddressManager = ({ addresses, onAddressAdded }) => {
       ) : (
         <ul className="list-group mb-3">
           {addresses.map(addr => (
-            <li key={addr.id} className="list-group-item d-flex justify-content-between align-items-start">
+            <li key={addr._id} className="list-group-item d-flex justify-content-between align-items-start">
               <div className="ms-2 me-auto">
                 <div className="fw-bold">{addr.type}</div>
                 {addr.street}, {addr.city} - {addr.pincode}

@@ -1,88 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ─── Page wrapper ─────────────────────────────────── */
 .login-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
   font-family: 'Inter', sans-serif;
   color: #fff;
   padding: 20px;
 }
 
+/* ─── Glass card ────────────────────────────────────── */
 .login-glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  padding: 40px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 44px 40px;
   width: 100%;
-  max-width: 400px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.04);
   text-align: center;
-  animation: fadeIn 0.5s ease-out;
+  animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ─── Logo ──────────────────────────────────────────── */
+.login-logo {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+  animation: bounce 0.6s ease 0.3s both;
+}
+
+/* ─── Headings ──────────────────────────────────────── */
 .login-title {
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 700;
-  margin-bottom: 10px;
-  background: -webkit-linear-gradient(#fff, #aaa);
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, #ff6b6b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .login-subtitle {
   font-size: 0.9rem;
-  color: #ccc;
-  margin-bottom: 30px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 28px;
 }
 
+/* ─── Error box ─────────────────────────────────────── */
 .login-error {
-  background: rgba(255, 77, 79, 0.1);
-  color: #ff4d4f;
-  padding: 10px;
-  border-radius: 8px;
+  background: rgba(255, 77, 79, 0.12);
+  color: #ff6b6b;
+  padding: 10px 14px;
+  border-radius: 10px;
   margin-bottom: 20px;
   font-size: 0.85rem;
-  border: 1px solid rgba(255, 77, 79, 0.2);
+  border: 1px solid rgba(255, 77, 79, 0.25);
+  text-align: left;
 }
 
+/* ─── Form ──────────────────────────────────────────── */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
+/* ─── Input group ───────────────────────────────────── */
 .input-group {
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 12px;
-  padding: 5px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 4px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  gap: 10px;
 }
 
 .input-group:focus-within {
   border-color: #ff6b6b;
-  box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.15);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.country-code-select {
-  background: transparent;
-  color: #fff;
-  border: none;
+.input-icon {
   font-size: 1rem;
-  font-weight: 600;
-  outline: none;
-  cursor: pointer;
-  margin-right: 10px;
-}
-
-.country-code-select option {
-  background: #2a2a40;
-  color: #fff;
+  flex-shrink: 0;
+  opacity: 0.7;
 }
 
 .login-input {
@@ -90,64 +99,96 @@
   background: transparent;
   border: none;
   color: #fff;
-  font-size: 1rem;
-  padding: 12px 0;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  padding: 13px 0;
   outline: none;
 }
 
 .login-input::placeholder {
-  color: #666;
+  color: rgba(255, 255, 255, 0.3);
 }
 
-.otp-input {
-  text-align: center;
-  letter-spacing: 5px;
-  font-size: 1.2rem;
-}
-
+/* ─── Submit button ─────────────────────────────────── */
 .login-button {
-  background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+  margin-top: 6px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
   color: #fff;
   border: none;
   padding: 15px;
-  border-radius: 12px;
+  border-radius: 14px;
   font-size: 1rem;
   font-weight: 600;
+  font-family: 'Inter', sans-serif;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 6px 20px rgba(238, 90, 36, 0.35);
+  letter-spacing: 0.3px;
 }
 
-.login-button:hover {
+.login-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+  box-shadow: 0 10px 28px rgba(238, 90, 36, 0.45);
 }
 
-.login-button:active {
+.login-button:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.login-back-button {
-  background: transparent;
-  color: #aaa;
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Switch mode ───────────────────────────────────── */
+.login-switch-text {
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.login-switch-btn {
+  background: none;
   border: none;
-  font-size: 0.9rem;
+  color: #ff6b6b;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
   cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.login-back-button:hover {
-  color: #fff;
+  padding: 0;
+  transition: color 0.2s ease;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-@keyframes fadeIn {
+.login-switch-btn:hover {
+  color: #ff4757;
+}
+
+/* ─── Animations ────────────────────────────────────── */
+@keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  from { transform: scale(0.5); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-glass-card {
+    padding: 32px 24px;
+  }
+  .login-title {
+    font-size: 1.6rem;
   }
 }

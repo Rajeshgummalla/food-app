@@ -1,130 +1,172 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { countryCodes } from "./countryCodes";
 import "./Login.css";
 
 const Login = ({ onLogin }) => {
-  const [step, setStep] = useState(1);
-  const [mobile, setMobile] = useState("");
-  const [countryCode, setCountryCode] = useState("+1");
-  const [otp, setOtp] = useState("");
+  const [mode, setMode] = useState("login"); // "login" | "register"
+  const [form, setForm] = useState({ name: "", mobile: "", password: "", confirm: "" });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSendOtp = async (e) => {
-    e.preventDefault();
-    if (mobile.length < 10) {
-      setError("Please enter a valid 10-digit mobile number.");
-      return;
-    }
-    setError("");
-    
-    try {
-      const fullMobile = countryCode + mobile;
-      const res = await fetch('http://localhost:5000/api/auth/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mobile: fullMobile })
-      });
-      if (!res.ok) throw new Error('Failed to send OTP');
-      setStep(2);
-    } catch (err) {
-      setError("Error sending OTP. Make sure backend is running.");
-    }
-  };
+  const API = import.meta.env.VITE_API_URL;
 
-  const handleVerifyOtp = async (e) => {
+  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (otp.length < 4) {
-      setError("Please enter a valid OTP.");
-      return;
-    }
     setError("");
-    
+
+    if (mode === "register") {
+      if (!form.name.trim()) return setError("Please enter your name.");
+      if (form.mobile.replace(/\D/g, "").length < 10) return setError("Enter a valid 10-digit mobile number.");
+      if (form.password.length < 6) return setError("Password must be at least 6 characters.");
+      if (form.password !== form.confirm) return setError("Passwords do not match.");
+    } else {
+      if (!form.mobile.trim()) return setError("Please enter your mobile number.");
+      if (!form.password) return setError("Please enter your password.");
+    }
+
+    setLoading(true);
     try {
-      const fullMobile = countryCode + mobile;
-      const res = await fetch('http://localhost:5000/api/auth/verify-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mobile: fullMobile, otp })
+      const endpoint = mode === "register" ? "/auth/register" : "/auth/login";
+      const body = mode === "register"
+        ? { name: form.name, mobile: form.mobile, password: form.password }
+        : { mobile: form.mobile, password: form.password };
+
+      const res = await fetch(`${API}${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
       });
+
       const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.error || 'Invalid OTP');
-      
-      sessionStorage.setItem('token', data.token);
+      if (!res.ok) throw new Error(data.error || "Something went wrong");
+
+      sessionStorage.setItem("token", data.token);
+      sessionStorage.setItem("user", JSON.stringify(data.user));
       onLogin(data.user);
       navigate("/home");
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
+  };
+
+  const switchMode = () => {
+    setMode((m) => (m === "login" ? "register" : "login"));
+    setError("");
+    setForm({ name: "", mobile: "", password: "", confirm: "" });
   };
 
   return (
     <div className="login-container">
       <div className="login-glass-card">
+
+        {/* Logo / Icon */}
+        <div className="login-logo">🍔</div>
+
         <h2 className="login-title">
-          {step === 1 ? "Welcome Back" : "Verify OTP"}
+          {mode === "login" ? "Welcome Back" : "Create Account"}
         </h2>
         <p className="login-subtitle">
-          {step === 1
-            ? "Enter your mobile number to continue"
-            : `We've sent a code to ${mobile}`}
+          {mode === "login"
+            ? "Sign in to continue ordering"
+            : "Join us and start ordering"}
         </p>
 
         {error && <div className="login-error">{error}</div>}
 
-        {step === 1 ? (
-          <form onSubmit={handleSendOtp} className="login-form">
+        <form onSubmit={handleSubmit} className="login-form">
+
+          {/* Name — register only */}
+          {mode === "register" && (
             <div className="input-group">
-              <select 
-                className="country-code-select" 
-                value={countryCode} 
-                onChange={(e) => setCountryCode(e.target.value)}
-              >
-                {countryCodes.map((item, index) => (
-                  <option key={index} value={item.code}>
-                    {item.country} ({item.code})
-                  </option>
-                ))}
-              </select>
+              <span className="input-icon">👤</span>
               <input
-                type="tel"
-                placeholder="Mobile Number"
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                className="login-input"
-                autoFocus
-              />
-            </div>
-            <button type="submit" className="login-button">
-              Send OTP
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleVerifyOtp} className="login-form">
-            <div className="input-group">
-              <input
+                id="reg-name"
+                name="name"
                 type="text"
-                placeholder="Enter 4-digit OTP"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                className="login-input otp-input"
+                placeholder="Full Name"
+                value={form.name}
+                onChange={update}
+                className="login-input"
+                autoComplete="name"
                 autoFocus
               />
             </div>
-            <button type="submit" className="login-button">
-              Verify & Login
-            </button>
-            <button
-              type="button"
-              className="login-back-button"
-              onClick={() => setStep(1)}
-            >
-              Back to Mobile Number
-            </button>
-          </form>
-        )}
+          )}
+
+          {/* Mobile */}
+          <div className="input-group">
+            <span className="input-icon">📱</span>
+            <input
+              id="login-mobile"
+              name="mobile"
+              type="tel"
+              placeholder="Mobile Number"
+              value={form.mobile}
+              onChange={(e) =>
+                setForm((f) => ({
+                  ...f,
+                  mobile: e.target.value.replace(/[^\d+]/g, "").slice(0, 13),
+                }))
+              }
+              className="login-input"
+              autoComplete="tel"
+              autoFocus={mode === "login"}
+            />
+          </div>
+
+          {/* Password */}
+          <div className="input-group">
+            <span className="input-icon">🔒</span>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Password"
+              value={form.password}
+              onChange={update}
+              className="login-input"
+              autoComplete={mode === "register" ? "new-password" : "current-password"}
+            />
+          </div>
+
+          {/* Confirm Password — register only */}
+          {mode === "register" && (
+            <div className="input-group">
+              <span className="input-icon">🔒</span>
+              <input
+                id="reg-confirm"
+                name="confirm"
+                type="password"
+                placeholder="Confirm Password"
+                value={form.confirm}
+                onChange={update}
+                className="login-input"
+                autoComplete="new-password"
+              />
+            </div>
+          )}
+
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading
+              ? "Please wait…"
+              : mode === "login"
+              ? "Sign In"
+              : "Create Account"}
+          </button>
+        </form>
+
+        {/* Switch mode */}
+        <p className="login-switch-text">
+          {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
+          <button className="login-switch-btn" onClick={switchMode}>
+            {mode === "login" ? "Register" : "Sign In"}
+          </button>
+        </p>
       </div>
     </div>
   );
